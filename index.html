@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOY Formation | Formation mannequin inclusive, mode et diversité</title>
+<meta name="description" content="DOY Formation, l'école du mannequinat inclusif : consulting en visio avec Joseph, coaching privé catwalk et posing, formation vidéo en ligne, ebooks, ateliers et master class. Mode, diversité, toutes les silhouettes.">
+<meta name="keywords" content="DOY, DOY Formation, formation mannequin, mannequin inclusive, mode inclusive, diversité, catwalk, posing, coaching mannequin, master class mannequinat">
+<meta property="og:title" content="DOY Formation | Formation mannequin inclusive">
+<meta property="og:description" content="Consulting, coaching catwalk et posing, formation vidéo, ebooks, ateliers et master class. Le mannequinat ouvert à toutes les silhouettes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1434A4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "DOY Formation",
+  "description": "Formation mannequin inclusive : mode, diversité, catwalk et posing.",
+  "sameAs": ["https://www.instagram.com/doy.officiel/"],
+  "founder": {"@type": "Person", "name": "Joseph"},
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Formations DOY",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Consulting en visio avec Joseph, 1h30"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Coaching privé catwalk et art du posing"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Formation vidéo mannequinat en ligne et ebook", "provider": {"@type": "Organization", "name": "DOY Formation"}}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Atelier en groupe et master class"}}
+    ]
+  }
+}
+</script>
+<style>
+:root{
+  --roi:#1434A4;
+  --roi-deep:#0B1F6E;
+  --roi-ink:#08123F;
+  --roi-soft:#DCE3FA;
+  --blanc:#F8F9FD;
+  --pur:#FFFFFF;
+  --serif:"Bodoni Moda",Georgia,serif;
+  --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--roi-ink);background:#e9ecf8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,18,63,.22) 100%)}
+#loader{position:fixed;inset:0;z-index:100;background:var(--roi);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;color:#fff;transition:opacity 1.2s ease,visibility 1.2s}
+#loader.out{opacity:0;visibility:hidden}
+#loader .mark{font-family:var(--serif);font-size:clamp(48px,9vw,110px);letter-spacing:.18em}
+#loader .bar{width:180px;height:1px;background:rgba(255,255,255,.25);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:#fff;transition:width .5s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:26px 5vw;transition:background .5s,padding .5s,box-shadow .5s}
+nav.solid{background:rgba(248,249,253,.7);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);padding:16px 5vw;box-shadow:0 1px 0 rgba(20,52,164,.12)}
+.logo{font-family:var(--serif);font-size:22px;letter-spacing:.3em;color:var(--roi)}
+.logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.55em;margin-top:2px;color:var(--roi-ink);opacity:.7}
+.links{display:flex;gap:34px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--roi);transition:width .4s}
+.links a:hover::after,.links a.cur::after{width:100%}
+.cta{display:inline-block;padding:12px 22px;border:1px solid var(--roi);color:var(--roi);font-size:11px;letter-spacing:.25em;text-transform:uppercase;transition:background .35s,color .35s}
+.cta:hover{background:var(--roi);color:#fff}
+.dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.dots a{width:8px;height:8px;border:1px solid var(--roi);transform:rotate(45deg);transition:background .4s,transform .4s}
+.dots a.cur{background:var(--roi);transform:rotate(45deg) scale(1.3)}
+main{position:relative;z-index:2}
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:3vh;pointer-events:none;text-align:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,30px);letter-spacing:.6em;color:var(--roi);padding-left:.6em}
+.hero .sub{font-size:10px;letter-spacing:.55em;text-transform:uppercase;margin-top:14px;color:var(--roi-ink);opacity:.7;padding-left:.55em}
+.scrollcue{margin-top:22px;width:1px;height:44px;background:linear-gradient(var(--roi),transparent);transform-origin:top;animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.moment{height:130vh;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.moment h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,70px);text-align:center;line-height:1.08;color:#fff;max-width:14ch;text-shadow:0 2px 50px rgba(11,31,110,.6);opacity:0;transform:translateY(40px);transition:opacity 1.2s,transform 1.2s}
+.moment h2.on{opacity:1;transform:none}
+.moment h2 em{font-style:italic}
+.stage{min-height:140vh;display:flex;align-items:center;padding:16vh 5vw}
+.stage.r{justify-content:flex-end}
+.panel{width:min(600px,100%);background:rgba(248,249,253,.8);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.75);padding:52px 48px;box-shadow:0 40px 120px rgba(11,31,110,.18);opacity:0;transform:translateY(60px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.panel.on{opacity:1;transform:none}
+.panel.blue{background:rgba(20,52,164,.84);border-color:rgba(255,255,255,.18);color:#fff}
+.label{font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:var(--roi);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.label::before{content:"";width:38px;height:1px;background:currentColor}
+.blue .label{color:#fff}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.02;letter-spacing:-.01em}
+.title em{font-style:italic;color:var(--roi)}
+.blue .title em{color:#b9c8ff}
+.lede{font-size:16px;line-height:1.7;margin-top:18px}
+.offres{display:grid;gap:14px;margin-top:34px;perspective:1200px}
+.offre{position:relative;background:rgba(255,255,255,.9);border:1px solid rgba(20,52,164,.12);padding:26px 28px;transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .5s;cursor:pointer}
+.offre:hover{box-shadow:0 30px 60px rgba(20,52,164,.2)}
+.offre .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.offre .tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--roi)}
+.offre .num{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--roi);opacity:.35}
+.offre h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.12;margin-top:8px;transform:translateZ(30px)}
+.offre h3 em{font-style:italic;color:var(--roi)}
+.offre .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
+.offre .more>div{overflow:hidden}
+.offre.open .more{grid-template-rows:1fr}
+.offre p{font-size:14.5px;line-height:1.65;margin-top:14px}
+.offre ul{list-style:none;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.offre li{font-size:12.5px;padding:7px 12px;border:1px solid rgba(20,52,164,.2);color:var(--roi)}
+.offre.feat{background:var(--roi);color:#fff;border-color:var(--roi)}
+.offre.feat .tag,.offre.feat .num,.offre.feat h3 em{color:#fff}
+.offre.feat li{border-color:rgba(255,255,255,.35);color:#fff}
+.offre.feat .cta{border-color:#fff;color:#fff}
+.offre.feat .cta:hover{background:#fff;color:var(--roi)}
+.qbox{border:1px solid rgba(255,255,255,.28);padding:32px;margin-top:30px;min-height:330px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.qstep{font-size:10px;letter-spacing:.35em;text-transform:uppercase;opacity:.7}
+.qtext{font-family:var(--serif);font-size:27px;line-height:1.15;margin:16px 0 24px}
+.qopts{display:grid;gap:10px}
+.qopt{text-align:left;padding:15px 18px;border:1px solid rgba(255,255,255,.3);font-size:14.5px;transition:background .3s,color .3s,transform .3s}
+.qopt:hover{background:#fff;color:var(--roi);transform:translateX(8px)}
+.qprog{position:absolute;left:0;bottom:0;height:3px;background:#fff;transition:width .6s}
+.qres h4{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:14px 0}
+.qres p{font-size:15px;line-height:1.7;opacity:.9;margin-bottom:24px}
+.qres .row{display:flex;gap:12px;flex-wrap:wrap}
+.btnw{display:inline-block;padding:14px 24px;background:#fff;color:var(--roi);font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.btno{padding:14px 24px;border:1px solid rgba(255,255,255,.5);font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.events{display:grid;gap:14px;margin-top:30px}
+.event{background:rgba(255,255,255,.9);padding:30px 30px 26px;position:relative;overflow:hidden;border:1px solid rgba(20,52,164,.12)}
+.event .big{position:absolute;right:-10px;top:-14px;font-family:var(--serif);font-style:italic;font-size:110px;color:var(--roi);opacity:.07;line-height:1;transition:transform 1.2s,opacity 1.2s}
+.event:hover .big{transform:translateX(-24px);opacity:.15}
+.event h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:10px}
+.event p{font-size:14.5px;line-height:1.65;max-width:440px}
+.event .meta{display:flex;gap:22px;margin-top:16px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--roi)}
+.tour{margin-top:14px;background:var(--roi);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
+.tour .track{display:inline-flex;gap:44px;animation:marq 30s linear infinite;font-family:var(--serif);font-size:22px}
+.tour .track span em{font-style:italic;color:#b9c8ff}
+@keyframes marq{to{transform:translateX(-50%)}}
+.points{margin-top:22px;display:grid;gap:10px}
+.points div{display:flex;gap:16px;font-size:14.5px;line-height:1.55}
+.points b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--roi);min-width:28px}
+.chat{background:var(--pur);border:1px solid rgba(20,52,164,.14);display:flex;flex-direction:column;height:430px;margin-top:26px}
+.chat header{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid rgba(20,52,164,.1)}
+.avatar{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4d6ff0,var(--roi) 60%,var(--roi-deep));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:17px;position:relative}
+.avatar::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#3ddc97;border:2px solid #fff}
+.chat header strong{font-weight:500;font-size:14.5px;display:block}
+.chat header small{font-size:12px;opacity:.6}
+.chat header .badge{margin-left:auto;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--roi);border:1px solid var(--roi);padding:5px 9px}
+.msgs{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:84%;padding:12px 16px;font-size:14px;line-height:1.6;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.m.bot{background:var(--roi-soft);align-self:flex-start}
+.m.me{background:var(--roi);color:#fff;align-self:flex-end}
+.m.typing{display:flex;gap:5px}
+.m.typing i{width:6px;height:6px;border-radius:50%;background:var(--roi);animation:dot 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.4}}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.sugg{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 12px}
+.sugg button{font-size:12px;padding:7px 12px;border:1px solid rgba(20,52,164,.25);color:var(--roi);transition:background .3s}
+.sugg button:hover{background:var(--roi-soft)}
+.chat form{display:flex;border-top:1px solid rgba(20,52,164,.1)}
+.chat input{flex:1;min-width:0;border:0;padding:17px 20px;font:inherit;font-size:14.5px;outline:none;background:transparent;color:var(--roi-ink)}
+.chat form button{padding:0 22px;background:var(--roi);color:#fff;font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;perspective:1400px}
+.book{display:flex;flex-direction:column;align-items:center;gap:20px}
+.b3d{width:132px;height:188px;position:relative;transform-style:preserve-3d;transform:rotateY(-30deg) rotateX(4deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.book:hover .b3d{transform:rotateY(-6deg) translateZ(24px)}
+.b3d>div{position:absolute;top:0;height:100%}
+.b3d .front{left:0;width:100%;background:var(--roi);color:#fff;padding:18px 15px;display:flex;flex-direction:column;justify-content:space-between;transform:translateZ(11px);box-shadow:inset 5px 0 10px rgba(0,0,0,.2)}
+.b3d .front.w{background:var(--pur);color:var(--roi)}
+.b3d .front.d{background:var(--roi-ink)}
+.b3d .front small{font-size:7px;letter-spacing:.35em;text-transform:uppercase;opacity:.8}
+.b3d .front h4{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.05}
+.b3d .front h4 em{font-style:italic}
+.b3d .front .ln{width:28px;height:1px;background:currentColor;opacity:.6}
+.b3d .spine{left:0;width:22px;background:var(--roi-deep);transform-origin:left;transform:rotateY(90deg) translateX(-11px)}
+.b3d .page{right:0;width:22px;background:repeating-linear-gradient(90deg,#fff 0 2px,#e4e8f6 2px 3px);transform-origin:right;transform:rotateY(90deg) translateX(11px)}
+.book .info{text-align:center}
+.book .info strong{font-family:var(--serif);font-weight:400;font-size:16px;display:block;margin-bottom:5px}
+.book .info span{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--roi)}
+.resa{display:grid;gap:22px;margin-top:28px}
+.field{display:flex;flex-direction:column;gap:9px}
+.field label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.field input,.field textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);padding:10px 0;font:inherit;font-size:16px;color:#fff;outline:none;transition:border .3s}
+.field input:focus,.field textarea:focus{border-color:#fff}
+.field textarea{resize:none;height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 14px;border:1px solid rgba(255,255,255,.35);font-size:12.5px;transition:all .3s}
+.chips button.sel{background:#fff;color:var(--roi)}
+.notice{font-size:13.5px;line-height:1.6;padding:16px 18px;border:1px solid rgba(255,255,255,.4);display:none}
+.notice.on{display:block;animation:pop .5s}
+footer{position:relative;z-index:2;min-height:110vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 36px;color:#fff;background:linear-gradient(180deg,transparent 0%,rgba(8,18,63,.35) 45%,rgba(8,18,63,.92) 80%)}
+footer .giant{font-family:var(--serif);font-size:clamp(70px,15vw,240px);line-height:.85;letter-spacing:.08em;color:#fff;opacity:.92}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-top:50px;font-size:14px;line-height:1.9}
+footer .cols h5{font-size:11px;letter-spacing:.35em;text-transform:uppercase;margin-bottom:12px;font-weight:400;opacity:.6}
+footer .seo{max-width:460px;opacity:.8}
+footer .bottom{margin-top:50px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;font-size:12px;opacity:.6}
+.cursor{position:fixed;width:34px;height:34px;border:1px solid var(--roi);border-radius:50%;pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s}
+.cursor.big{width:66px;height:66px;background:rgba(20,52,164,.08)}
+@media (hover:none){.cursor{display:none}}
+@media (max-width:900px){
+  .links,.dots{display:none}
+  .stage,.stage.r{justify-content:center;padding:14vh 4vw}
+  .panel{padding:36px 24px}
+  footer .cols{grid-template-columns:1fr}
+  .shelf{gap:10px}
+  .b3d{width:96px;height:138px}
+  .b3d .front h4{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="mark">DOY</div><div class="bar"><i id="lbar"></i></div></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav id="nav">
+  <a href="#top" class="logo">DOY<small>FORMATION</small></a>
+  <div class="links">
+    <a href="#formations">Formations</a>
+    <a href="#evenements">Événements</a>
+    <a href="#ia">Joseph IA</a>
+    <a href="#boutique">Ebooks</a>
+  </div>
+  <a href="#reserver" class="cta">Réserver</a>
+</nav>
+<div class="dots" id="dots"></div>
+
+<main id="top">
+  <header class="hero" data-cam="0">
+    <h1>DOY FORMATION</h1>
+    <div class="sub">Mannequinat inclusif</div>
+    <div class="scrollcue"></div>
+  </header>
+
+  <div class="moment" data-cam="1"><h2 id="manif">Ici, chaque corps <em>a son trône.</em></h2></div>
+
+  <section class="stage r" id="formations" data-cam="2">
+    <div class="panel">
+      <div class="label">Les formations</div>
+      <h2 class="title">Apprendre <em>avec Joseph.</em></h2>
+      <p class="lede">Formation mannequin inclusive : chaque parcours part de votre silhouette, de votre énergie et de vos objectifs.</p>
+      <div class="offres">
+        <article class="offre open" data-tilt>
+          <div class="top"><span class="tag">En ligne · 1h30</span><span class="num">I</span></div>
+          <h3>Consulting <em>en visio</em> avec Joseph</h3>
+          <div class="more"><div>
+            <p>Une session privée pour faire le point sur votre profil, vos photos et votre stratégie pour entrer dans le mannequinat.</p>
+            <ul><li>Analyse du profil</li><li>Book et agences</li><li>Plan d'action</li></ul>
+            <a href="#reserver" class="cta" data-service="Consulting visio">Réserver</a>
+          </div></div>
+        </article>
+        <article class="offre feat" data-tilt>
+          <div class="top"><span class="tag">Présentiel · Privé</span><span class="num">II</span></div>
+          <h3>Coaching privé <em>Catwalk</em> et l'art du posing</h3>
+          <div class="more"><div>
+            <p>Le travail du corps, en face à face : la marche, le regard, les angles, la présence devant l'objectif.</p>
+            <ul><li>Démarche défilé</li><li>Posing photo</li><li>Mises en situation</li></ul>
+            <a href="#reserver" class="cta" data-service="Coaching privé">Réserver</a>
+          </div></div>
+        </article>
+        <article class="offre" data-tilt>
+          <div class="top"><span class="tag">À votre rythme</span><span class="num">III</span></div>
+          <h3>Formation <em>vidéo</em> en ligne et ebook</h3>
+          <div class="more"><div>
+            <p>Les cours de Joseph en vidéo, accessibles partout, avec un ebook pour réviser les fondamentaux.</p>
+            <ul><li>Modules vidéo</li><li>Ebook inclus</li><li>Accès illimité</li></ul>
+            <a href="#reserver" class="cta" data-service="Formation vidéo">Commencer</a>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="quiz" data-cam="3">
+    <div class="panel blue">
+      <div class="label">Votre parcours</div>
+      <h2 class="title">Quelle formation <em>vous ressemble ?</em></h2>
+      <div class="qbox" id="qbox"></div>
+    </div>
+  </section>
+
+  <section class="stage r" id="evenements" data-cam="4">
+    <div class="panel">
+      <div class="label">Événementiel</div>
+      <h2 class="title">Apprendre <em>ensemble.</em></h2>
+      <div class="events">
+        <div class="event">
+          <div class="big">Atelier</div>
+          <h3>Atelier en groupe</h3>
+          <p>Une journée collective pour travailler la marche, le posing et la confiance, entre futurs mannequins de toutes morphologies.</p>
+          <div class="meta"><span>Petit groupe</span><span>Présentiel</span></div>
+        </div>
+        <div class="event">
+          <div class="big">Master</div>
+          <h3>Master class</h3>
+          <p>Joseph et ses invités du milieu de la mode partagent les coulisses : castings, agences, défilés, et comment s'y faire une place.</p>
+          <div class="meta"><span>Grand format</span><span>Invités</span></div>
+        </div>
+      </div>
+      <div class="tour"><div class="track" id="track"></div></div>
+    </div>
+  </section>
+
+  <section class="stage" id="ia" data-cam="5">
+    <div class="panel">
+      <div class="label">Joseph IA</div>
+      <h2 class="title">Votre coach, <em>jour et nuit.</em></h2>
+      <div class="points">
+        <div><b>I</b>Formé sur les cours écrits par Joseph</div>
+        <div><b>II</b>Vous guide module par module</div>
+        <div><b>III</b>Vous oriente vers Joseph quand il le faut</div>
+      </div>
+      <div class="chat">
+        <header>
+          <div class="avatar">J</div>
+          <div><strong>Joseph IA</strong><small>Coach DOY Formation</small></div>
+          <span class="badge">Aperçu</span>
+        </header>
+        <div class="msgs" id="msgs"></div>
+        <div class="sugg" id="sugg"></div>
+        <form id="chatform"><input id="chatin" placeholder="Posez votre question" autocomplete="off"><button>Envoyer</button></form>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage r" id="boutique" data-cam="6">
+    <div class="panel">
+      <div class="label">Les ebooks</div>
+      <h2 class="title">La bibliothèque <em>du podium.</em></h2>
+      <div class="shelf">
+        <div class="book">
+          <div class="b3d"><div class="spine"></div><div class="page"></div><div class="front"><small>DOY Formation</small><h4>Les bases du <em>catwalk</em></h4><div class="ln"></div></div></div>
+          <div class="info"><strong>Catwalk</strong><span>Bientôt</span></div>
+        </div>
+        <div class="book">
+          <div class="b3d"><div class="spine"></div><div class="page"></div><div class="front w"><small>DOY Formation</small><h4>L'art du <em>posing</em></h4><div class="ln"></div></div></div>
+          <div class="info"><strong>Posing</strong><span>Bientôt</span></div>
+        </div>
+        <div class="book">
+          <div class="b3d"><div class="spine"></div><div class="page"></div><div class="front d"><small>DOY Formation</small><h4>Construire <em>son book</em></h4><div class="ln"></div></div></div>
+          <div class="info"><strong>Le book</strong><span>Bientôt</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="reserver" data-cam="7">
+    <div class="panel blue">
+      <div class="label">Réserver</div>
+      <h2 class="title">Votre place <em>vous attend.</em></h2>
+      <form id="resa" class="resa">
+        <div class="field"><label>Format</label>
+          <div class="chips" id="chips">
+            <button type="button" data-v="Consulting visio">Consulting visio</button>
+            <button type="button" data-v="Coaching privé">Coaching privé</button>
+            <button type="button" data-v="Formation vidéo">Formation vidéo</button>
+            <button type="button" data-v="Atelier en groupe">Atelier en groupe</button>
+            <button type="button" data-v="Master class">Master class</button>
+          </div>
+        </div>
+        <div class="field"><label for="nom">Nom</label><input id="nom" required></div>
+        <div class="field"><label for="mail">Email</label><input id="mail" type="email" required></div>
+        <div class="field"><label for="msg">Votre projet</label><textarea id="msg"></textarea></div>
+        <button class="btnw" style="justify-self:start">Envoyer la demande</button>
+        <div class="notice" id="notice"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer data-cam="8">
+  <div class="giant">DOY</div>
+  <div class="cols">
+    <p class="seo">DOY Formation accompagne celles et ceux qui veulent devenir mannequin, quelle que soit leur morphologie. Formation mannequin inclusive en ligne et en présentiel : catwalk, posing, book, castings. La mode est plus belle quand elle célèbre la diversité.</p>
+    <div><h5>Formations</h5><a href="#formations">Consulting visio</a><br><a href="#formations">Coaching privé</a><br><a href="#formations">Formation vidéo</a><br><a href="#boutique">Ebooks</a></div>
+    <div><h5>Suivre</h5><a href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener">Instagram @doy.officiel</a><br><a href="#evenements">DOY Tour</a><br><a href="#reserver">Contact</a></div>
+  </div>
+  <div class="bottom"><span>© 2026 DOY Formation</span><span>Mannequin · Inclusive · Mode · Diversité</span></div>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { Reflector } from "three/addons/objects/Reflector.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const lbar = document.getElementById("lbar");
+lbar.style.width = "35%";
+const canvas = document.getElementById("scene");
+const mobile = innerWidth < 900;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.8;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe6e9f7);
+scene.fog = new THREE.Fog(0xe6e9f7, 16, 40);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(44, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 2.6, 11);
+
+const ROI = 0x1434a4;
+const R = 14;
+const TZ = -1.2;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9fb0ea, 0.45));
+const moonLight = new THREE.PointLight(0xf2f4ff, 90, 40, 1.6);
+moonLight.position.set(0, 10, 0);
+scene.add(moonLight);
+const key = new THREE.SpotLight(0xffffff, 110, 32, 0.42, 0.7, 1.4);
+key.position.set(2.5, 12, 5.5);
+key.target.position.set(0, 2, TZ);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.bias = -0.0004;
+key.shadow.radius = 6;
+scene.add(key, key.target);
+const rim = new THREE.PointLight(0x5a7dff, 30, 12, 1.8);
+rim.position.set(0, 4, TZ - 3);
+scene.add(rim);
+const fill = new THREE.PointLight(0xdfe5ff, 18, 16, 1.6);
+fill.position.set(-5, 3, 4);
+scene.add(fill);
+
+const M = {
+  wall: new THREE.MeshStandardMaterial({ color: 0xeef0fa, roughness: 0.85, side: THREE.BackSide, envMapIntensity: 0.4 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xf6f7fc, roughness: 0.5, metalness: 0.02, envMapIntensity: 0.6 }),
+  pearl: new THREE.MeshPhysicalMaterial({ color: 0xf4f6ff, roughness: 0.18, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1, iridescence: 0.7, iridescenceIOR: 1.45, envMapIntensity: 1.1 }),
+  lacquer: new THREE.MeshPhysicalMaterial({ color: 0x0c2488, roughness: 0.3, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.22 }),
+  velvet: new THREE.MeshPhysicalMaterial({ color: 0x122fa8, roughness: 0.95, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0x4a6cf0), envMapIntensity: 0.08 }),
+  marble: new THREE.MeshPhysicalMaterial({ color: 0xf8f9fe, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.9 }),
+  glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0x3c63ff).multiplyScalar(3.5) }),
+  silver: new THREE.MeshStandardMaterial({ color: 0xe9ecf6, roughness: 0.15, metalness: 0.95, envMapIntensity: 1.2 })
+};
+
+const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 10.6, 128, 1, true), M.wall);
+wall.position.y = 5.3;
+scene.add(wall);
+
+function archFrame(a, b, hs) {
+  const s = new THREE.Shape();
+  s.moveTo(a, 0);
+  s.lineTo(a, hs);
+  s.absarc(-a, hs, 2 * a, 0, Math.PI / 3, false);
+  s.absarc(a, hs, 2 * a, (2 * Math.PI) / 3, Math.PI, false);
+  s.lineTo(-a, 0);
+  s.lineTo(-b, 0);
+  s.lineTo(-b, hs);
+  s.absarc(b, hs, 2 * b, Math.PI, (2 * Math.PI) / 3, true);
+  s.absarc(-b, hs, 2 * b, Math.PI / 3, 0, true);
+  s.lineTo(b, 0);
+  s.closePath();
+  return s;
+}
+function archFill(b, hs) {
+  const s = new THREE.Shape();
+  s.moveTo(b, 0);
+  s.lineTo(b, hs);
+  s.absarc(-b, hs, 2 * b, 0, Math.PI / 3, false);
+  s.absarc(b, hs, 2 * b, (2 * Math.PI) / 3, Math.PI, false);
+  s.lineTo(-b, 0);
+  s.closePath();
+  return s;
+}
+function gradTex(stops, w = 64, h = 256) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col));
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const A = 1.75, B = 1.42, HS = 3.5;
+const frameGeo = new THREE.ExtrudeGeometry(archFrame(A, B, HS), { depth: 0.5, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 5, curveSegments: 40 });
+frameGeo.translate(0, 0, -0.25);
+const innerTrim = new THREE.ExtrudeGeometry(archFrame(B + 0.02, B - 0.06, HS), { depth: 0.12, bevelEnabled: false, curveSegments: 40 });
+const nicheGeo = new THREE.ShapeGeometry(archFill(B, HS), 40);
+{
+  const uv = nicheGeo.attributes.uv, p = nicheGeo.attributes.position, top = HS + 1.732 * B;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (p.getX(i) + B) / (2 * B), 1 - p.getY(i) / top);
+}
+const nicheMat = new THREE.MeshBasicMaterial({ map: gradTex([[0, "#6c8bff"], [0.45, "#2a52d8"], [1, "#0a1d68"]]), fog: false });
+const baseGeo = new RoundedBoxGeometry(4.0, 0.5, 0.9, 3, 0.06);
+
+const N = 10;
+const hall = new THREE.Group();
+for (let i = 0; i < N; i++) {
+  const th = (i / N) * Math.PI * 2;
+  const g = new THREE.Group();
+  const f = new THREE.Mesh(frameGeo, M.white);
+  const t = new THREE.Mesh(innerTrim, M.pearl);
+  t.position.z = -0.42;
+  const n = new THREE.Mesh(nicheGeo, nicheMat);
+  n.position.z = -0.45;
+  const plinth = new THREE.Mesh(baseGeo, M.white);
+  plinth.position.set(0, 0.25, 0.05);
+  g.add(f, t, n, plinth);
+  g.position.set(Math.sin(th) * (R - 0.55), 0, Math.cos(th) * (R - 0.55));
+  g.rotation.y = th + Math.PI;
+  hall.add(g);
+
+  const th2 = th + Math.PI / N;
+  const piv = new THREE.Group();
+  piv.position.set(Math.sin(th2) * (R - 0.95), 0, Math.cos(th2) * (R - 0.95));
+  piv.rotation.y = th2;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 9.3, 32), M.pearl);
+  shaft.position.y = 4.85;
+  const cap = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.15, 0), new THREE.Vector2(0.32, 0.18), new THREE.Vector2(0.36, 0.3), new THREE.Vector2(0.18, 0.34), new THREE.Vector2(0, 0.34)], 32), M.pearl);
+  cap.position.y = 9.5;
+  const foot = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.4, 0), new THREE.Vector2(0.42, 0.12), new THREE.Vector2(0.3, 0.2), new THREE.Vector2(0.24, 0.32), new THREE.Vector2(0.22, 0.4)], 32), M.pearl);
+  piv.add(shaft, cap, foot);
+  piv.rotation.x = -0.035;
+  hall.add(piv);
+}
+scene.add(hall);
+
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(R - 0.95, 0.3, 24, 200), M.pearl);
+ring1.rotation.x = Math.PI / 2; ring1.position.y = 9.85;
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(R - 1.7, 0.16, 24, 200), M.pearl);
+ring2.rotation.x = Math.PI / 2; ring2.position.y = 10.3;
+const ceil = new THREE.Mesh(new THREE.RingGeometry(6.4, R + 1, 160), new THREE.MeshStandardMaterial({ color: 0xf1f3fb, roughness: 0.4, side: THREE.DoubleSide, envMapIntensity: 0.5 }));
+ceil.rotation.x = Math.PI / 2; ceil.position.y = 10.6;
+const lip = new THREE.Mesh(new THREE.TorusGeometry(6.4, 0.38, 32, 160), M.pearl);
+lip.rotation.x = Math.PI / 2; lip.position.y = 10.6;
+const lipGlow = new THREE.Mesh(new THREE.TorusGeometry(6.0, 0.03, 8, 160), M.glow);
+lipGlow.rotation.x = Math.PI / 2; lipGlow.position.y = 10.42;
+scene.add(ring1, ring2, ceil, lip, lipGlow);
+
+function moonTexture() {
+  const c = document.createElement("canvas");
+  c.width = 1024; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#f1f3ff"; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 40; i++) {
+    const x = Math.random() * 1024, y = Math.random() * 512, r = 40 + Math.random() * 110;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, "rgba(170,182,225,0.35)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0; i < 700; i++) {
+    const x = Math.random() * 1024, y = Math.random() * 512, r = Math.pow(Math.random(), 3) * 30 + 1.5;
+    g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 1;
+    g.beginPath(); g.arc(x - 0.6, y - 0.6, r, 0, Math.PI * 2); g.stroke();
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, "rgba(140,152,200,0.35)"); gr.addColorStop(1, "rgba(190,198,230,0.05)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const moon = new THREE.Mesh(new THREE.SphereGeometry(5.3, 96, 96), new THREE.MeshBasicMaterial({ map: moonTexture(), fog: false, color: 0xf6f7ff }));
+moon.position.set(0, 14.4, 0);
+scene.add(moon);
+
+function spadePts() {
+  const s = new THREE.Shape();
+  s.moveTo(0, 1);
+  s.bezierCurveTo(0.04, 0.72, 0.58, 0.56, 0.58, 0.2);
+  s.bezierCurveTo(0.58, -0.07, 0.3, -0.14, 0.15, -0.02);
+  s.bezierCurveTo(0.1, 0.02, 0.07, -0.06, 0.11, -0.16);
+  s.lineTo(0.42, -2.05);
+  s.lineTo(-0.42, -2.05);
+  s.lineTo(-0.11, -0.16);
+  s.bezierCurveTo(-0.07, -0.06, -0.1, 0.02, -0.15, -0.02);
+  s.bezierCurveTo(-0.3, -0.14, -0.58, -0.07, -0.58, 0.2);
+  s.bezierCurveTo(-0.58, 0.56, -0.04, 0.72, 0, 1);
+  return s.getPoints(60);
+}
+function shapeFrom(pts, k, cx, cy) {
+  return new THREE.Shape(pts.map(p => new THREE.Vector2(cx + (p.x - cx) * k, cy + (p.y - cy) * k)));
+}
+function pip(pts, x, y) {
+  let ins = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const a = pts[i], b = pts[j];
+    if ((a.y > y) !== (b.y > y) && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) ins = !ins;
+  }
+  return ins;
+}
+function piping(pts, z, r, mat, scale) {
+  const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p.x * scale, p.y * scale, z)), true, "centripetal");
+  return new THREE.Mesh(new THREE.TubeGeometry(c, 400, r, 10, true), mat);
+}
+
+const throne = new THREE.Group();
+const shadowCast = [];
+
+const tiers = [[2.55, 0.18], [2.15, 0.18], [1.78, 0.18]];
+let y = 0;
+tiers.forEach(([r, h]) => {
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r + 0.03, h, 128), M.marble);
+  t.position.y = y + h / 2;
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(r, 0.022, 10, 160), M.pearl);
+  edge.rotation.x = Math.PI / 2; edge.position.y = y + h;
+  const glow = new THREE.Mesh(new THREE.TorusGeometry(r + 0.035, 0.012, 8, 160), M.glow);
+  glow.rotation.x = Math.PI / 2; glow.position.y = y + 0.015;
+  throne.add(t, edge, glow);
+  shadowCast.push(t);
+  y += h;
+});
+const daisTop = y;
+
+const legPts = [[0, 0], [0.13, 0.01], [0.17, 0.05], [0.16, 0.1], [0.11, 0.14], [0.14, 0.17], [0.15, 0.2], [0, 0.2]].map(p => new THREE.Vector2(p[0], p[1]));
+const legGeo = new THREE.LatheGeometry(legPts, 32);
+[[-0.78, 0.62], [0.78, 0.62], [-0.78, -0.62], [0.78, -0.62]].forEach(([x, z]) => {
+  const l = new THREE.Mesh(legGeo, M.silver);
+  l.position.set(x, daisTop, z);
+  throne.add(l);
+});
+const baseY = daisTop + 0.2;
+const base = new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.62, 1.55, 4, 0.07), M.lacquer);
+base.position.set(0, baseY + 0.31, 0);
+throne.add(base); shadowCast.push(base);
+const apron = new THREE.Mesh(new THREE.ExtrudeGeometry(archFrame(0.26, 0.2, 0.12), { depth: 0.025, bevelEnabled: false, curveSegments: 24 }), M.pearl);
+apron.position.set(0, baseY + 0.06, 0.776);
+throne.add(apron);
+[-0.55, 0.55].forEach(x => {
+  const a2 = apron.clone(); a2.scale.setScalar(0.7); a2.position.x = x; a2.position.y = baseY + 0.1; throne.add(a2);
+});
+const beltF = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.025, 0.02), M.pearl);
+beltF.position.set(0, baseY + 0.6, 0.78);
+throne.add(beltF);
+const seatTop = baseY + 0.62;
+const cushion = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.24, 1.35, 6, 0.11), M.velvet);
+cushion.position.set(0, seatTop + 0.12, 0.06);
+throne.add(cushion); shadowCast.push(cushion);
+const btnGeo = new THREE.SphereGeometry(0.03, 12, 12);
+for (let ix = -1; ix <= 1; ix++) for (let iz = -1; iz <= 1; iz++) {
+  const b = new THREE.Mesh(btnGeo, M.pearl);
+  b.position.set(ix * 0.42, seatTop + 0.235, 0.06 + iz * 0.38);
+  throne.add(b);
+}
+
+[-1, 1].forEach(s => {
+  const side = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.62, 1.45, 4, 0.06), M.lacquer);
+  side.position.set(s * 0.87, seatTop + 0.31, 0);
+  const rail = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 1.15, 10, 24), M.lacquer);
+  rail.rotation.x = Math.PI / 2; rail.position.set(s * 0.87, seatTop + 0.66, -0.05);
+  const scroll = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.07, 16, 48, Math.PI * 1.4), M.pearl);
+  scroll.rotation.y = Math.PI / 2; scroll.rotation.z = Math.PI * 0.15;
+  scroll.position.set(s * 0.87, seatTop + 0.5, 0.74);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 24), M.pearl);
+  knob.position.set(s * 0.87, seatTop + 0.68, 0.72);
+  const trimA = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.025, 1.3), M.pearl);
+  trimA.position.set(s * 0.99, seatTop + 0.08, 0);
+  const trimB = trimA.clone(); trimB.position.y = seatTop + 0.5;
+  throne.add(side, rail, scroll, knob, trimA, trimB);
+  shadowCast.push(side, rail);
+});
+
+const SP = spadePts();
+const K = 1.5;
+const backG = new THREE.Group();
+const backMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(SP), { depth: 0.3, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.06, bevelSegments: 8, curveSegments: 60 }), M.lacquer);
+backMesh.scale.set(K, K, 1);
+backG.add(backMesh); shadowCast.push(backMesh);
+const inner = shapeFrom(SP, 0.8, 0, -0.42);
+const panel = new THREE.Mesh(new THREE.ExtrudeGeometry(inner, { depth: 0.05, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 6 }), M.velvet);
+panel.scale.set(K, K, 1); panel.position.z = 0.34;
+backG.add(panel);
+backG.add(piping(SP, 0.37, 0.035, M.pearl, K));
+backG.add(piping(inner.getPoints(60), 0.42, 0.022, M.pearl, K));
+const innerPts = inner.getPoints(80);
+for (let gy = 0.85; gy > -1.9; gy -= 0.2) {
+  for (let gx = -0.5; gx <= 0.5; gx += 0.2) {
+    const ox = gx + ((Math.round(gy * 5) % 2) ? 0.1 : 0);
+    if (pip(innerPts, ox, gy) && pip(innerPts, ox + 0.05, gy) && pip(innerPts, ox - 0.05, gy)) {
+      const b = new THREE.Mesh(btnGeo, M.pearl);
+      b.position.set(ox * K, gy * K, 0.43);
+      backG.add(b);
+    }
+  }
+}
+const tip = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.09, 0.02), new THREE.Vector2(0.11, 0.1), new THREE.Vector2(0.06, 0.18), new THREE.Vector2(0.025, 0.42), new THREE.Vector2(0, 0.5)], 32), M.pearl);
+tip.position.set(0, K * 0.98, 0.15);
+backG.add(tip);
+const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshPhysicalMaterial({ color: 0x4d74ff, roughness: 0, metalness: 0, transmission: 0.6, thickness: 0.4, ior: 2.2, emissive: 0x1434a4, emissiveIntensity: 0.6 }));
+gem.position.set(0, K * 0.2, 0.47);
+gem.scale.set(1, 1.5, 0.6);
+backG.add(gem);
+backG.position.set(0, seatTop + 0.1 + 2.05 * K, -0.95);
+backG.rotation.x = -0.06;
+throne.add(backG);
+
+throne.position.set(0, 0, TZ);
+throne.traverse(o => { if (o.isMesh) o.castShadow = true; });
+scene.add(throne);
+
+const floor = new Reflector(new THREE.CircleGeometry(R, 160), {
+  textureWidth: Math.floor(innerWidth * (mobile ? 0.5 : 0.7)),
+  textureHeight: Math.floor(innerHeight * (mobile ? 0.5 : 0.7)),
+  color: 0xc3cae6,
+  clipBias: 0.003
+});
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+const sheen = new THREE.Mesh(new THREE.CircleGeometry(R, 160), new THREE.MeshBasicMaterial({ color: 0xf2f4ff, transparent: true, opacity: 0.42 }));
+sheen.rotation.x = -Math.PI / 2; sheen.position.y = 0.004;
+scene.add(sheen);
+const catcher = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.ShadowMaterial({ opacity: 0.22, color: 0x0b1f6e }));
+catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.012; catcher.receiveShadow = true;
+scene.add(catcher);
+[3.6, 5.6, 9.8].forEach((r, i) => {
+  const inl = new THREE.Mesh(new THREE.RingGeometry(r, r + (i === 1 ? 0.05 : 0.025), 200), i === 1 ? M.glow : new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 }));
+  inl.rotation.x = -Math.PI / 2; inl.position.set(0, 0.008, i === 2 ? 0 : TZ);
+  scene.add(inl);
+});
+const carpet = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 9.5), M.velvet);
+carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.01, TZ + 2.55 + 4.75);
+carpet.receiveShadow = true;
+scene.add(carpet);
+[-0.77, 0.77].forEach(x => {
+  const e = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.012, 9.5), M.pearl);
+  e.position.set(x, 0.012, TZ + 2.55 + 4.75);
+  scene.add(e);
+});
+
+const ripples = [];
+for (let i = 0; i < 5; i++) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(1, 1.01, 200), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.014, TZ);
+  m.userData.o = i / 5;
+  ripples.push(m); scene.add(m);
+}
+
+const dustN = mobile ? 200 : 450;
+const dg = new THREE.BufferGeometry();
+const dp = new Float32Array(dustN * 3);
+for (let i = 0; i < dustN; i++) {
+  const r = Math.random() * (R - 2), a = Math.random() * Math.PI * 2;
+  dp[i * 3] = Math.cos(a) * r; dp[i * 3 + 1] = Math.random() * 10; dp[i * 3 + 2] = Math.sin(a) * r;
+}
+dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0x7d97ff, size: 0.045, transparent: true, opacity: 0.75, depthWrite: false }));
+scene.add(dust);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.28, 0.45, 1.35);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const KF = [
+  { a: 0, d: 10.8, h: 2.3, l: 2.9, o: 0 },
+  { a: 0.05, d: 5.6, h: 2.0, l: 2.7, o: 0 },
+  { a: -0.75, d: 8.2, h: 3.4, l: 2.6, o: 1.9 },
+  { a: 0.85, d: 8.6, h: 6.6, l: 1.6, o: -1.9 },
+  { a: 2.1, d: 8.0, h: 2.0, l: 3.0, o: 1.8 },
+  { a: 3.75, d: 6.4, h: 4.6, l: 3.2, o: -1.6 },
+  { a: 4.8, d: 6.6, h: 0.8, l: 2.6, o: 1.7 },
+  { a: 6.65, d: 9.6, h: 3.2, l: 2.5, o: -2.0 },
+  { a: 6.28, d: 10.5, h: 7.4, l: 1.4, o: 0 }
+];
+let anchors = [];
+function measure() {
+  anchors = [...document.querySelectorAll("[data-cam]")].map(el => {
+    const r = el.getBoundingClientRect();
+    const top = r.top + scrollY;
+    const c = +el.dataset.cam;
+    const at = c === 0 ? 0 : c === 8 ? document.documentElement.scrollHeight - innerHeight : top + r.height / 2 - innerHeight / 2;
+    return { c, at };
+  }).sort((p, q) => p.at - q.at);
+}
+function target() {
+  const s = scrollY;
+  if (s <= anchors[0].at) return { ...KF[anchors[0].c] };
+  for (let i = 0; i < anchors.length - 1; i++) {
+    const p = anchors[i], q = anchors[i + 1];
+    if (s <= q.at) {
+      let t = (s - p.at) / Math.max(1, q.at - p.at);
+      t = t * t * (3 - 2 * t);
+      const A1 = KF[p.c], B1 = KF[q.c], o = {};
+      for (const k in A1) o[k] = A1[k] + (B1[k] - A1[k]) * t;
+      return o;
+    }
+  }
+  return { ...KF[anchors[anchors.length - 1].c] };
+}
+
+let mx = 0, my = 0, tx = 0, ty = 0;
+const cur = { ...KF[0], d: 13 };
+addEventListener("pointermove", e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  measure();
+});
+addEventListener("load", measure);
+measure();
+
+const clock = new THREE.Clock();
+const look = new THREE.Vector3();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const t = clock.elapsedTime;
+  mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+  const g = target();
+  if (innerWidth < 900) g.o = 0;
+  const f = 1 - Math.exp(-dt * 3.2);
+  for (const k in g) cur[k] += (g[k] - cur[k]) * f;
+  const a = cur.a + Math.sin(t * 0.15) * 0.06 + mx * 0.22;
+  const d = cur.d;
+  camera.position.set(Math.sin(a) * d, cur.h - my * 0.8, Math.cos(a) * d + TZ);
+  look.set(Math.cos(a) * cur.o, cur.l, -Math.sin(a) * cur.o + TZ);
+  camera.lookAt(look);
+  moon.rotation.y = t * 0.015;
+  gem.rotation.y = t * 0.8;
+  rim.intensity = 26 + Math.sin(t * 1.3) * 8;
+  ripples.forEach(r => {
+    const p = (t * 0.08 + r.userData.o) % 1;
+    const s = 2.7 + p * 10.5;
+    r.scale.set(s, s, s);
+    r.material.opacity = Math.sin(p * Math.PI) * 0.5;
+  });
+  const arr = dg.attributes.position.array;
+  for (let i = 0; i < dustN; i++) { arr[i * 3 + 1] += 0.0035; if (arr[i * 3 + 1] > 10) arr[i * 3 + 1] = 0; }
+  dg.attributes.position.needsUpdate = true;
+  composer.render();
+  requestAnimationFrame(tick);
+}
+lbar.style.width = "100%";
+tick();
+setTimeout(() => document.getElementById("loader").classList.add("out"), 800);
+</script>
+
+<script>
+const nav = document.getElementById("nav");
+const manif = document.getElementById("manif");
+const secs = [...document.querySelectorAll("main > [data-cam]")];
+const dots = document.getElementById("dots");
+secs.forEach(s => { const a = document.createElement("a"); a.href = "#"; a.onclick = e => { e.preventDefault(); s.scrollIntoView({ behavior: "smooth", block: "center" }); }; dots.appendChild(a); });
+function onScroll() {
+  if (!secs.length) return;
+  nav.classList.toggle("solid", scrollY > innerHeight * 0.6);
+  const r = manif.getBoundingClientRect();
+  manif.classList.toggle("on", r.top < innerHeight * 0.7 && r.bottom > innerHeight * 0.25);
+  let best = 0, bd = 1e9;
+  secs.forEach((s, i) => { const b = s.getBoundingClientRect(); const dd = Math.abs(b.top + b.height / 2 - innerHeight / 2); if (dd < bd) { bd = dd; best = i; } });
+  [...dots.children].forEach((d, i) => d.classList.toggle("cur", i === best));
+  document.querySelectorAll(".panel").forEach(p => { const b = p.getBoundingClientRect(); p.classList.toggle("on", b.top < innerHeight * 0.88 && b.bottom > innerHeight * 0.12); });
+  document.querySelectorAll(".links a").forEach(l => l.classList.toggle("cur", l.getAttribute("href") === "#" + secs[best].id));
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+
+document.querySelectorAll("[data-tilt]").forEach(c => {
+  c.addEventListener("pointermove", e => {
+    const b = c.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+    c.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  });
+  c.addEventListener("pointerleave", () => c.style.transform = "");
+  c.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    document.querySelectorAll(".offre").forEach(o => o.classList.toggle("open", o === c));
+  });
+});
+
+const cur = document.getElementById("cursor");
+addEventListener("pointermove", e => { cur.style.left = e.clientX + "px"; cur.style.top = e.clientY + "px"; });
+document.addEventListener("pointerover", e => cur.classList.toggle("big", !!e.target.closest("a,button,[data-tilt]")));
+
+const tourItems = ["DOY <em>Tour</em>", "Prochaine étape : <em>Rennes</em>", "Printemps 2027", "Casting ouvert", "Toutes les silhouettes"];
+document.getElementById("track").innerHTML = [...tourItems, ...tourItems, ...tourItems, ...tourItems].map(s => `<span>${s}</span><span>✦</span>`).join("");
+
+const Q = [
+  { q: "Où en êtes vous dans le mannequinat ?", o: [["Je découvre, je pars de zéro", { video: 2, consult: 1 }], ["J'ai fait quelques shootings", { coach: 2, consult: 1 }], ["Je prépare des castings", { consult: 2, coach: 1 }]] },
+  { q: "Comment aimez vous apprendre ?", o: [["Seul, à mon rythme", { video: 3 }], ["En face à face, avec un coach", { coach: 3 }], ["Avec un regard expert sur mon profil", { consult: 3 }], ["En groupe, avec de l'énergie", { event: 3 }]] },
+  { q: "Votre priorité aujourd'hui ?", o: [["Ma démarche et mes poses", { coach: 2, event: 1 }], ["Une stratégie claire pour me lancer", { consult: 2 }], ["Les bases, sans pression", { video: 2 }], ["Rencontrer le milieu de la mode", { event: 2 }]] }
+];
+const RES = {
+  consult: ["Consulting en visio avec Joseph", "1h30 en tête à tête pour analyser votre profil et repartir avec un plan d'action concret.", "Consulting visio"],
+  coach: ["Coaching privé Catwalk et posing", "Le travail du corps, en présentiel : démarche, regard, angles. Vous repartez avec une présence.", "Coaching privé"],
+  video: ["Formation vidéo et ebook", "Les cours de Joseph en ligne, à votre rythme, avec l'ebook pour réviser les fondamentaux.", "Formation vidéo"],
+  event: ["Atelier en groupe ou master class", "Apprendre ensemble, rencontrer le milieu, et prendre confiance sous les projecteurs.", "Atelier en groupe"]
+};
+const qbox = document.getElementById("qbox");
+let qi = 0, score = {};
+function renderQ() {
+  if (qi >= Q.length) {
+    const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0][0];
+    const r = RES[best];
+    qbox.innerHTML = `<div class="qres"><div class="qstep">Votre format</div><h4>${r[0]}</h4><p>${r[1]}</p><div class="row"><a href="#reserver" class="btnw" data-pick="${r[2]}">Réserver ce format</a><button class="btno" id="again">Recommencer</button></div></div><div class="qprog" style="width:100%"></div>`;
+    qbox.querySelector("[data-pick]").onclick = e => pick(e.target.dataset.pick);
+    document.getElementById("again").onclick = () => { qi = 0; score = {}; renderQ(); };
+    return;
+  }
+  const c = Q[qi];
+  qbox.innerHTML = `<div class="qstep">Question ${qi + 1} sur ${Q.length}</div><div class="qtext">${c.q}</div><div class="qopts">${c.o.map((o, i) => `<button class="qopt" data-i="${i}">${o[0]}</button>`).join("")}</div><div class="qprog" style="width:${(qi / Q.length) * 100}%"></div>`;
+  qbox.querySelectorAll(".qopt").forEach(b => b.onclick = () => {
+    const w = c.o[+b.dataset.i][1];
+    for (const k in w) score[k] = (score[k] || 0) + w[k];
+    qi++; renderQ();
+  });
+}
+renderQ();
+
+const KB = [
+  [["débute", "debute", "commencer", "zéro", "zero", "début", "lancer"], "On commence toujours par la posture. Tenez vous droit, épaules basses, menton parallèle au sol. Ensuite on travaille la marche. Dans la formation vidéo, c'est le premier module."],
+  [["marche", "catwalk", "défilé", "defile", "podium"], "Pour le catwalk : un pied devant l'autre sur une ligne imaginaire, le mouvement part des hanches, pas des épaules. Le regard fixe un point au loin. On le répète jusqu'à ce que ce soit naturel."],
+  [["pose", "posing", "photo", "shooting", "angle"], "Le secret du posing, ce sont les angles. Jamais complètement de face : décalez une épaule, créez de l'espace entre les bras et le corps, et pensez à vos mains. Elles racontent autant que le visage."],
+  [["taille", "grand", "petit", "ronde", "morpho", "silhouette", "poids", "corps"], "Chez DOY, il n'y a pas une silhouette idéale. Le marché a besoin de profils différents : mode, commercial, curve, petite taille. L'important, c'est de savoir où votre profil a sa place, et c'est ce qu'on voit en consulting."],
+  [["book", "agence", "casting"], "Un bon book, c'est peu de photos mais les bonnes : un portrait naturel, une plein pied, et quelques images qui montrent votre personnalité. Pour les agences, on prépare ça ensemble en consulting."],
+  [["prix", "tarif", "combien", "coût", "cout"], "Les tarifs dépendent du format. Le plus simple est de laisser votre demande dans la partie Réserver, Joseph vous répond directement."]
+];
+const msgs = document.getElementById("msgs");
+function add(txt, who) { const d = document.createElement("div"); d.className = "m " + who; d.textContent = txt; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+function answer(q) {
+  const l = q.toLowerCase();
+  const hit = KB.find(k => k[0].some(w => l.includes(w)));
+  return hit ? hit[1] : "Bonne question. Dans cet aperçu je réponds sur la marche, le posing, le book et les débuts. Dans la version complète, je m'appuie sur tous les cours de Joseph.";
+}
+function ask(q) {
+  if (!q.trim()) return;
+  add(q, "me");
+  const t = document.createElement("div"); t.className = "m bot typing"; t.innerHTML = "<i></i><i></i><i></i>"; msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => { t.remove(); add(answer(q), "bot"); }, 900 + Math.random() * 600);
+}
+add("Bonjour, je suis Joseph IA, le coach de DOY Formation. Posez moi une question sur le mannequinat.", "bot");
+const sugg = document.getElementById("sugg");
+["Comment débuter ?", "Améliorer ma marche", "Mieux poser en photo", "Ma silhouette compte ?"].forEach(s => {
+  const b = document.createElement("button"); b.textContent = s; b.onclick = () => ask(s); sugg.appendChild(b);
+});
+document.getElementById("chatform").onsubmit = e => { e.preventDefault(); const i = document.getElementById("chatin"); ask(i.value); i.value = ""; };
+
+const chips = document.getElementById("chips");
+function pick(v) { chips.querySelectorAll("button").forEach(b => b.classList.toggle("sel", b.dataset.v === v)); }
+chips.querySelectorAll("button").forEach(b => b.onclick = () => pick(b.dataset.v));
+document.querySelectorAll("[data-service]").forEach(a => a.addEventListener("click", () => pick(a.dataset.service)));
+document.getElementById("resa").onsubmit = e => {
+  e.preventDefault();
+  const sel = chips.querySelector(".sel");
+  const n = document.getElementById("notice");
+  n.textContent = `Merci ${document.getElementById("nom").value}. Demande « ${sel ? sel.dataset.v : "Formation"} » prête. Maquette : l'envoi sera branché à la messagerie DOY Formation à la mise en ligne.`;
+  n.classList.add("on");
+};
+</script>
+</body>
+</html>
