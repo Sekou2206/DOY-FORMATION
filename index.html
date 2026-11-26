@@ -107,7 +107,7 @@ main{position:relative;z-index:4}
 .paper .btn:hover span,.paper .btn:hover i{color:var(--white)}
 .tt{transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .35s,opacity .35s}
 .hero{height:100vh;height:100svh;min-height:560px;background:radial-gradient(ellipse 60% 45% at 50% 78%,rgba(0,74,173,.42),transparent 70%),var(--ink);display:flex;align-items:center;justify-content:center}
-#throne{width:min(60vw,620px);height:82vh;margin-top:4vh}
+#throne{width:min(60vw,620px);height:76vh;height:76svh}
 .cue{position:absolute;left:50%;bottom:22px;width:1px;height:52px;background:linear-gradient(var(--white),transparent);transform-origin:top;animation:cue 2.2s infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 .svc-wrap{display:grid;grid-template-columns:31% 1fr 12%;min-height:78vh;padding-bottom:60px}
@@ -263,7 +263,7 @@ footer .bottom{margin-top:60px;padding-top:20px;border-top:1px solid var(--gl);d
   .resa-grid{font-size:13px}
   footer .cols{grid-template-columns:1fr}
   #hit{pointer-events:none}
-  #throne{width:92vw;height:76svh}
+  #throne{width:92vw;height:72svh}
   .book .info span{display:none}
   .b3d .front{padding:12px 10px}
   .b3d .front h4{font-size:11px}
@@ -720,12 +720,12 @@ setTimeout(() => { touchables = [...document.querySelectorAll(".tt")]; }, 400);
 
 function pickAnchor(cur) {
   let best = -1, bd = 1e9;
-  const c = innerHeight * 0.5;
+  const c = innerHeight * 0.62;
   anchors.forEach((a, i) => {
     const r = a.getBoundingClientRect();
-    if (r.bottom < innerHeight * 0.12 || r.top > innerHeight * 0.88) return;
-    let d = Math.abs(r.top + r.height / 2 - c);
-    if (i === cur) d -= 120;
+    if (r.bottom < innerHeight * 0.08 || r.top > innerHeight * 0.92) return;
+    let d = r.top <= c && r.bottom >= c ? Math.abs(r.top + r.height / 2 - c) * 0.01 : Math.min(Math.abs(r.top - c), Math.abs(r.bottom - c));
+    if (i === cur) d -= 40;
     if (d < bd) { bd = d; best = i; }
   });
   return best;
@@ -759,7 +759,7 @@ hit.addEventListener("click", () => { window.doyJump(); say(anchors[st.cur]?.dat
 
 const clock = new THREE.Clock();
 let started = false;
-setTimeout(() => { started = true; }, 1600);
+setTimeout(() => { started = true; }, 900);
 const wv = new THREE.Vector3();
 
 function pointTarget(el, dt) {
@@ -788,8 +788,8 @@ function animate() {
   const throneVis = tr.bottom > -50 && tr.top < innerHeight + 50;
   throneWrap.visible = throneVis;
   if (throneVis) {
-    throneWrap.position.copy(toWorld(tr.left + tr.width / 2, tr.bottom));
-    throneWrap.scale.setScalar((tr.height * 0.94 * K) / throne.userData.h);
+    throneWrap.position.copy(toWorld(tr.left + tr.width / 2, tr.bottom - tr.height * 0.07));
+    throneWrap.scale.setScalar((tr.height * 0.88 * K) / throne.userData.h);
     throne.rotation.y = Math.sin(t * 0.22) * 0.5 + (mx / innerWidth - 0.5) * 0.35;
   }
 
@@ -800,10 +800,10 @@ function animate() {
       else { st.phase = "out"; st.next = want; }
     }
     if (st.phase === "out") {
-      st.f = Math.max(0, st.f - dt * 7);
+      st.f = Math.max(0, st.f - dt * 14);
       if (st.f === 0) { st.cur = st.next; bubble.classList.remove("on"); if (st.cur >= 0) { attach(st.cur); st.phase = "in"; st.flash = 1; } else st.phase = "hidden"; }
     } else if (st.phase === "in") {
-      st.f = Math.min(1, st.f + dt * 3.6);
+      st.f = Math.min(1, st.f + dt * 6);
       if (st.f === 1) { st.phase = "shown"; say(anchors[st.cur].dataset.say); }
     }
   }
